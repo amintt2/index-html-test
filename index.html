@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme de Test Moderne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        #notification {
+            transition: all 0.5s ease-in-out;
+            transform: translateX(150%);
+        }
+
+        #notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed top-5 right-5 z-50 glass p-4 rounded-xl shadow-2xl border-l-4 border-indigo-500 hidden lg:block">
+        <div class="flex items-center space-x-3">
+            <div class="bg-indigo-100 p-2 rounded-full">
+                <i class="fas fa-info-circle text-indigo-600"></i>
+            </div>
+            <div>
+                <p class="font-semibold text-sm">Action réussie !</p>
+                <p class="text-xs text-slate-500">Le site de test fonctionne correctement.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 glass border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center text-white font-bold">T</div>
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">TestLab</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="hover:text-indigo-600 transition">Accueil</a>
+                    <a href="#features" class="hover:text-indigo-600 transition">Fonctions</a>
+                    <a href="#demo" class="hover:text-indigo-600 transition">Démo</a>
+                    <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
+                </div>
+                <button class="bg-indigo-600 text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition shadow-lg shadow-indigo-200">
+                    S'abonner
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="pt-20 pb-16 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+                L'environnement de <span class="text-indigo-600">test</span> ultime.
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Explorez les capacités du développement moderne avec ce prototype interactif. Rapide, fluide et entièrement responsive.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#demo" class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-rocket"></i> Lancer la démo
+                </a>
+                <button onclick="showAlert()" class="bg-white border border-slate-200 px-8 py-4 rounded-2xl font-semibold hover:bg-slate-50 transition">
+                    En savoir plus
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Fonctionnalités Clés</h2>
+                <div class="h-1 w-20 bg-indigo-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50 card-hover">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Performance</h3>
+                    <p class="text-slate-600">Chargement instantané grâce à l'optimisation des ressources et Tailwind CSS.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50 card-hover">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Responsive</h3>
+                    <p class="text-slate-600">Une interface qui s'adapte parfaitement aux mobiles, tablettes et ordinateurs.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-3xl border border-slate-100 bg-slate-50 card-hover">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Sécurité</h3>
+                    <p class="text-slate-600">Architecture pensée pour la protection des données et la robustesse.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Interaction 1: Counter -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-calculator text-indigo-500"></i> Compteur Interactif
+                    </h3>
+                    <div class="flex flex-col items-center py-10">
+                        <span id="counterValue" class="text-7xl font-black text-slate-800 mb-8">0</span>
+                        <div class="flex gap-4">
+                            <button onclick="decrement()" class="w-14 h-14 rounded-full border-2 border-slate-200 flex items-center justify-center hover:bg-slate-50 transition active:scale-95">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button onclick="resetCounter()" class="px-6 h-14 rounded-2xl border-2 border-slate-200 flex items-center justify-center hover:bg-slate-50 transition font-semibold">
+                                Reset
+                            </button>
+                            <button onclick="increment()" class="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition shadow-lg shadow-indigo-200 active:scale-95">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interaction 2: Form Test -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-paper-plane text-purple-500"></i> Formulaire de Test
+                    </h3>
+                    <form id="testForm" onsubmit="handleForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Nom complet</label>
+                            <input type="text" id="nameInput" placeholder="Jean Dupont" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Email</label>
+                            <input type="email" id="emailInput" placeholder="jean@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" required>
+                        </div>
+                        <button type="submit" class="w-full py-4 gradient-bg text-white font-bold rounded-xl shadow-lg hover:opacity-90 transition active:scale-[0.98]">
+                            Envoyer le message de test
+                        </button>
+                    </form>
+                    <div id="formSuccess" class="hidden mt-4 p-4 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100 text-center font-medium">
+                        Merci ! Données reçues avec succès.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 text-slate-400 py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center space-x-2">
+                <div class="w-6 h-6 gradient-bg rounded flex items-center justify-center text-white text-xs font-bold">T</div>
+                <span class="text-white font-bold">TestLab © 2024</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="text-sm">Créé pour un environnement de démonstration.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Modal (Alternative to alert) -->
+    <div id="customModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl scale-95 transition-all">
+            <h3 class="text-2xl font-bold mb-4">Information de Test</h3>
+            <p class="text-slate-600 mb-6">Ceci est une fenêtre modale personnalisée utilisée pour remplacer les alertes système traditionnelles, offrant une meilleure expérience utilisateur.</p>
+            <button onclick="closeModal()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold rounded-xl transition">
+                J'ai compris
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Counter Logic ---
+        let count = 0;
+        const counterDisplay = document.getElementById('counterValue');
+
+        function updateDisplay() {
+            counterDisplay.innerText = count;
+            // Add a little pop animation
+            counterDisplay.classList.remove('scale-110');
+            void counterDisplay.offsetWidth; // trigger reflow
+            counterDisplay.classList.add('transition', 'duration-100', 'scale-110');
+            setTimeout(() => counterDisplay.classList.remove('scale-110'), 100);
+        }
+
+        function increment() {
+            count++;
+            updateDisplay();
+            showNotification();
+        }
+
+        function decrement() {
+            count--;
+            updateDisplay();
+        }
+
+        function resetCounter() {
+            count = 0;
+            updateDisplay();
+        }
+
+        // --- Form Logic ---
+        function handleForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('nameInput').value;
+            const successMsg = document.getElementById('formSuccess');
+            
+            // Show success message
+            successMsg.classList.remove('hidden');
+            successMsg.innerText = `Merci ${name}, votre test a été validé !`;
+            
+            // Reset form
+            document.getElementById('testForm').reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+            
+            showNotification();
+        }
+
+        // --- UI Feedback ---
+        function showNotification() {
+            const toast = document.getElementById('notification');
+            toast.classList.remove('hidden');
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showAlert() {
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            // Small delay to trigger CSS transition if needed
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        // Initial feedback
+        window.onload = () => {
+            console.log("Site de test prêt.");
+            setTimeout(showNotification, 1000);
+        };
+    </script>
+</body>
+</html>
